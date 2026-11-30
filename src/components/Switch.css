@@ -1,0 +1,32 @@
+.switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 26px;
+  padding: 0 3px;
+  border-radius: var(--radius-pill);
+  justify-content: flex-start;
+  transition: background-color var(--motion-medium) var(--ease-out);
+}
+
+.switch--on {
+  background: var(--color-primary);
+}
+
+.switch--off {
+  background: var(--color-line);
+}
+
+.switch__knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 1px 3px rgba(38, 38, 43, 0.15);
+  transition: transform var(--motion-medium) var(--ease-out);
+}
+
+.switch--on .switch__knob {
+  transform: translateX(18px);
+}

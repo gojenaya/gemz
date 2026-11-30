@@ -1,0 +1,146 @@
+.gem-detail__collage {
+  position: absolute;
+  top: 94px;
+  left: 0;
+  width: 390px;
+  height: 224px;
+}
+
+.gem-detail__photo {
+  position: absolute;
+  object-fit: cover;
+  transform-origin: 0 0;
+}
+
+.gem-detail__photo--place {
+  top: 18px;
+  left: 40px;
+  width: 270px;
+  height: 180px;
+  border-radius: 24px;
+  outline: 5px solid var(--color-surface);
+  box-shadow: 0 10px 24px rgba(38, 38, 43, 0.18);
+  transform: rotate(-3deg);
+}
+
+.gem-detail__photo--dish {
+  top: 112px;
+  left: 262px;
+  width: 100px;
+  height: 100px;
+  border-radius: var(--radius-md);
+  outline: 5px solid var(--color-surface);
+  box-shadow: 0 8px 20px rgba(38, 38, 43, 0.2);
+  transform: rotate(7deg);
+}
+
+.gem-detail__content {
+  position: absolute;
+  top: 318px;
+  left: 0;
+  width: 100%;
+  padding: 0 var(--space-20);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.gem-detail__title-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.gem-detail__title {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: var(--display-line);
+  letter-spacing: var(--display-tracking);
+}
+
+.gem-detail__meta {
+  color: var(--color-ink-muted);
+}
+
+.gem-detail__vibes {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.gem-detail__loved-by {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.gem-detail__loved-by-text {
+  color: var(--color-ink);
+  font-size: 14px;
+  line-height: 21px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+}
+
+.gem-detail__note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: 0 4px 14px rgba(38, 38, 43, 0.05);
+}
+
+.gem-detail__note-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.gem-detail__note-name {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--color-ink);
+}
+
+.gem-detail__note-quote {
+  color: var(--color-ink);
+}
+
+.gem-detail__ate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.gem-detail__ate-title {
+  color: var(--color-ink);
+}
+
+.gem-detail__dishes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.gem-detail__actions {
+  position: absolute;
+  top: 748px;
+  left: 0;
+  width: 100%;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-20) var(--space-24);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.gem-detail__action {
+  flex: 1 1 0;
+  min-width: 0;
+}

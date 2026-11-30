@@ -1,0 +1,38 @@
+.map-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.map-canvas__tiles {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  width: 390px;
+  height: 844px;
+}
+
+.map-canvas__tiles svg {
+  display: block;
+  width: 390px;
+  height: 844px;
+}
+
+.map-canvas__fade {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.map-canvas__fade--top {
+  top: 0;
+  height: 130px;
+  background: linear-gradient(180deg, var(--color-bg) 0%, rgba(244, 244, 246, 0) 100%);
+}
+
+.map-canvas__fade--bottom {
+  top: 500px;
+  height: 344px;
+  background: linear-gradient(180deg, rgba(244, 244, 246, 0) 0%, var(--color-bg) 100%);
+}

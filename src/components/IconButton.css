@@ -1,0 +1,29 @@
+.icon-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+}
+
+.icon-button--44 {
+  width: 44px;
+  height: 44px;
+}
+
+.icon-button--32 {
+  width: 32px;
+  height: 32px;
+}
+
+.icon-button--surface {
+  background: var(--color-surface);
+  box-shadow: 0 3px 10px rgba(38, 38, 43, 0.12);
+}
+
+.icon-button--ink {
+  background: var(--color-ink);
+  color: var(--color-on-primary);
+  box-shadow: 0 4px 12px rgba(38, 38, 43, 0.2);
+}

@@ -1,0 +1,334 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-32);
+}
+
+.phone {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  background: var(--color-bg);
+  border-radius: 48px;
+  box-shadow: 0 24px 60px rgba(38, 38, 43, 0.18);
+  isolation: isolate;
+}
+
+@media (max-width: 480px) {
+  .stage {
+    padding: 0;
+    display: block;
+    height: 100%;
+  }
+  .phone {
+    width: 100%;
+    height: 100%;
+    min-height: 844px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* Glass surface: fill + background blur + 1px surface stroke + soft shadow (Figma: BACKGROUND_BLUR 22, DROP_SHADOW 0 8 24 ink 10%). */
+.glass {
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--shadow-glass);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.screen-header {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  padding-top: 6px;
+  z-index: 5;
+}
+
+.sky-wash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(180deg, var(--color-sky) 0%, rgba(244, 244, 246, 0) 100%);
+  pointer-events: none;
+}
+
+/* Motion */
+:root {
+  --motion-fast: 180ms;
+  --motion-medium: 280ms;
+  --motion-screen: 320ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --press-scale: 0.97;
+}
+
+.button,
+.gem-card,
+.icon-button,
+.chip,
+.list-card,
+.create-list-card,
+.pin,
+.bottom-nav__tab,
+.bottom-nav__add,
+.top-actions button,
+.segmented-toggle__option {
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+.button:active,
+.gem-card:active,
+.icon-button:active,
+.chip:active,
+.list-card:active,
+.create-list-card:active,
+.pin:active,
+.bottom-nav__tab:active,
+.bottom-nav__add:active,
+.top-actions button:active {
+  transform: scale(var(--press-scale));
+}
+
+.content-in {
+  animation: content-in var(--motion-medium) var(--ease-out) both;
+}
+
+@keyframes content-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Screen transitions: each route renders inside a .layer */
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: var(--color-scrim);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.layer--animating {
+  pointer-events: none;
+  animation-duration: var(--motion-screen);
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
+}
+
+.layer--animating::after {
+  animation-duration: var(--motion-screen);
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
+}
+
+/* push: new screen in from the right, old shifts left and dims */
+.layer--push-enter {
+  z-index: 2;
+  animation-name: from-right;
+  box-shadow: -8px 0 24px rgba(38, 38, 43, 0.12);
+}
+.layer--push-exit {
+  z-index: 1;
+  animation-name: to-left-shift;
+}
+.layer--push-exit::after {
+  animation-name: dim-in;
+}
+
+/* pop: reverse of push */
+.layer--pop-enter {
+  z-index: 1;
+  animation-name: from-left-shift;
+}
+.layer--pop-enter::after {
+  animation-name: dim-out;
+}
+.layer--pop-exit {
+  z-index: 2;
+  animation-name: to-right;
+  box-shadow: -8px 0 24px rgba(38, 38, 43, 0.12);
+}
+
+/* sheet: new screen slides up from the bottom */
+.layer--up-enter {
+  z-index: 2;
+  animation-name: from-bottom;
+}
+.layer--up-exit {
+  z-index: 1;
+}
+.layer--up-exit::after {
+  animation-name: dim-in;
+}
+
+/* sheet close: screen slides down, the one below brightens */
+.layer--down-enter {
+  z-index: 1;
+}
+.layer--down-enter::after {
+  animation-name: dim-out;
+}
+.layer--down-exit {
+  z-index: 2;
+  animation-name: to-bottom;
+}
+
+/* done: sheet slides away while the next screen pushes in */
+.layer--done-enter {
+  z-index: 1;
+  animation-name: from-right;
+}
+.layer--done-exit {
+  z-index: 2;
+  animation-name: to-bottom;
+}
+
+/* fallback */
+.layer--fade-enter {
+  z-index: 2;
+  animation-name: content-in;
+}
+.layer--fade-exit {
+  z-index: 1;
+}
+
+@keyframes from-right {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+@keyframes to-right {
+  from { transform: none; }
+  to { transform: translateX(100%); }
+}
+@keyframes to-left-shift {
+  from { transform: none; }
+  to { transform: translateX(-28%); }
+}
+@keyframes from-left-shift {
+  from { transform: translateX(-28%); }
+  to { transform: none; }
+}
+@keyframes from-bottom {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes to-bottom {
+  from { transform: none; }
+  to { transform: translateY(100%); }
+}
+@keyframes dim-in {
+  from { opacity: 0; }
+  to { opacity: 0.12; }
+}
+@keyframes dim-out {
+  from { opacity: 0.12; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer--animating,
+  .layer--animating::after {
+    animation-name: none !important;
+    box-shadow: none;
+  }
+  .layer--animating[class*='-enter'] {
+    animation-name: content-in !important;
+    animation-duration: 150ms;
+  }
+  .layer--animating[class*='-exit'] {
+    opacity: 0;
+  }
+  .toast--entering,
+  .toast--leaving {
+    animation-duration: 150ms;
+    animation-name: content-in;
+  }
+  .toast--leaving {
+    animation-direction: reverse;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+  }
+  .button:active,
+  .gem-card:active,
+  .icon-button:active,
+  .chip:active,
+  .list-card:active,
+  .create-list-card:active,
+  .pin:active,
+  .bottom-nav__tab:active,
+  .bottom-nav__add:active,
+  .top-actions button:active {
+    transform: none;
+  }
+}

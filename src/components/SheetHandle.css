@@ -1,0 +1,7 @@
+.sheet-handle {
+  display: block;
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--color-line);
+}

@@ -1,0 +1,12 @@
+.badge {
+  flex: none;
+  display: inline-flex;
+  padding: 3px var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}

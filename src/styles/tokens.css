@@ -1,0 +1,159 @@
+/* gemz tokens — mirrors the "gemz tokens" variable collection and text styles in Figma. */
+:root {
+  /* color */
+  --color-bg: #f4f4f6;
+  --color-surface: #ffffff;
+  --color-ink: #26262b;
+  --color-ink-muted: #8e8e95;
+  --color-line: #e6e6ea;
+  --color-primary: #2e2e34;
+  --color-on-primary: #ffffff;
+  --color-accent: #e4e4e9;
+  --color-scrim: #26262b;
+  --color-primary-soft: #eaeaee;
+  --color-sky: #ececf0;
+
+  /* map */
+  --map-land: #f2f2f4;
+  --map-park: #e2ebdd;
+  --map-water: #d9e4ee;
+  --map-road: #ffffff;
+  --map-road-major: #e6e6ea;
+
+  /* radius */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* space */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* font families */
+  --font-display: 'Unbounded', system-ui, sans-serif;
+  --font-text: 'Inter', system-ui, sans-serif;
+
+  /* text styles */
+  --display-size: 28px;
+  --display-line: 32px;
+  --display-tracking: -0.8px;
+  --display-weight: 700;
+
+  --headline-size: 22px;
+  --headline-line: 26px;
+  --headline-tracking: -0.6px;
+  --headline-weight: 700;
+
+  --subhead-size: 15px;
+  --subhead-line: 20px;
+  --subhead-tracking: -0.2px;
+  --subhead-weight: 600;
+
+  --title-size: 16px;
+  --title-line: 21px;
+  --title-tracking: -0.2px;
+  --title-weight: 600;
+
+  --body-size: 15px;
+  --body-line: 22px;
+  --body-weight: 400;
+
+  --label-size: 13px;
+  --label-line: 16px;
+  --label-weight: 500;
+
+  --caption-size: 12px;
+  --caption-line: 16px;
+  --caption-weight: 400;
+
+  --aside-size: 13px;
+  --aside-line: 18px;
+  --aside-weight: 400;
+
+  --quote-size: 15px;
+  --quote-line: 22px;
+  --quote-weight: 400;
+
+  --overline-size: 11px;
+  --overline-line: 14px;
+  --overline-tracking: 0.6px;
+  --overline-weight: 600;
+
+  /* effects */
+  --glass-blur: 22px;
+  --shadow-glass: 0 8px 24px rgba(38, 38, 43, 0.1);
+}
+
+.text-display {
+  font-family: var(--font-display);
+  font-size: var(--display-size);
+  line-height: var(--display-line);
+  letter-spacing: var(--display-tracking);
+  font-weight: var(--display-weight);
+}
+.text-headline {
+  font-family: var(--font-display);
+  font-size: var(--headline-size);
+  line-height: var(--headline-line);
+  letter-spacing: var(--headline-tracking);
+  font-weight: var(--headline-weight);
+}
+.text-subhead {
+  font-family: var(--font-display);
+  font-size: var(--subhead-size);
+  line-height: var(--subhead-line);
+  letter-spacing: var(--subhead-tracking);
+  font-weight: var(--subhead-weight);
+}
+.text-title {
+  font-family: var(--font-text);
+  font-size: var(--title-size);
+  line-height: var(--title-line);
+  letter-spacing: var(--title-tracking);
+  font-weight: var(--title-weight);
+}
+.text-body {
+  font-family: var(--font-text);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
+  font-weight: var(--body-weight);
+}
+.text-label {
+  font-family: var(--font-text);
+  font-size: var(--label-size);
+  line-height: var(--label-line);
+  font-weight: var(--label-weight);
+}
+.text-caption {
+  font-family: var(--font-text);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line);
+  font-weight: var(--caption-weight);
+}
+.text-aside {
+  font-family: var(--font-text);
+  font-size: var(--aside-size);
+  line-height: var(--aside-line);
+  font-weight: var(--aside-weight);
+  font-style: italic;
+}
+.text-quote {
+  font-family: var(--font-text);
+  font-size: var(--quote-size);
+  line-height: var(--quote-line);
+  font-weight: var(--quote-weight);
+  font-style: italic;
+}
+.text-overline {
+  font-family: var(--font-text);
+  font-size: var(--overline-size);
+  line-height: var(--overline-line);
+  letter-spacing: var(--overline-tracking);
+  font-weight: var(--overline-weight);
+}

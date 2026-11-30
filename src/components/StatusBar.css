@@ -1,0 +1,15 @@
+.status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 44px;
+  padding: 14px 0 0 32px;
+  display: flex;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.status-bar__time {
+  color: var(--color-ink);
+}

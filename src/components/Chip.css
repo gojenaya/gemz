@@ -1,0 +1,25 @@
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.chip__label {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.chip--default {
+  color: var(--color-ink);
+}
+
+.chip--selected {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 3px 10px rgba(38, 38, 43, 0.08);
+}

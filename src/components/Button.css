@@ -1,0 +1,48 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.button--large {
+  height: 56px;
+  padding: 0 var(--space-24);
+}
+
+.button--large .button__label {
+  font-family: var(--font-text);
+  font-size: var(--title-size);
+  line-height: var(--title-line);
+  letter-spacing: var(--title-tracking);
+  font-weight: var(--title-weight);
+}
+
+.button--small {
+  height: 36px;
+  padding: 0 14px;
+}
+
+.button--small .button__label {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.button--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.button--outline {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-line);
+  color: var(--color-ink);
+}
+
+.button--text {
+  background: transparent;
+  color: var(--color-primary);
+}

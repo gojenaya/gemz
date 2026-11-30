@@ -1,0 +1,12 @@
+.avatar-stack {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-stack__item {
+  box-shadow: 0 0 0 2px var(--color-bg);
+}
+
+.avatar-stack__item + .avatar-stack__item {
+  margin-left: calc(var(--space-8) * -1);
+}

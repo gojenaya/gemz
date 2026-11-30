@@ -1,0 +1,5 @@
+.avatar {
+  flex: none;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+}

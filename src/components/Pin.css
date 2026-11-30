@@ -1,0 +1,113 @@
+.pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pin--friend {
+  gap: var(--space-8);
+}
+
+.pin--own {
+  gap: 6px;
+}
+
+.pin--friend .pin__marker {
+  position: relative;
+  flex: none;
+  width: 68px;
+  height: 50px;
+}
+
+.pin__photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px var(--color-surface), 0 4px 10px rgba(38, 38, 43, 0.22);
+  transition:
+    width var(--motion-fast) var(--ease-out),
+    height var(--motion-fast) var(--ease-out),
+    box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.pin--selected .pin__photo {
+  width: 46px;
+  height: 46px;
+  box-shadow: 0 0 0 3px var(--color-primary), 0 4px 10px rgba(38, 38, 43, 0.22);
+}
+
+.pin__loved-by {
+  position: absolute;
+  top: 26px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  transition: top var(--motion-fast) var(--ease-out);
+}
+
+.pin--selected .pin__loved-by {
+  top: 30px;
+}
+
+.pin__sharer {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--color-surface);
+}
+
+.pin__count {
+  position: relative;
+  margin-left: calc(var(--space-4) * -1);
+  padding: 2px 5px;
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 700;
+}
+
+.pin--own .pin__marker {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 3px 8px rgba(38, 38, 43, 0.18);
+}
+
+.pin--own.pin--selected .pin__marker {
+  border: 2px solid var(--color-primary);
+}
+
+.pin__label {
+  display: flex;
+  flex-direction: column;
+}
+
+.pin__name {
+  color: var(--color-ink);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.pin__subtitle {
+  color: var(--color-ink-muted);
+  font-size: 11px;
+  line-height: 14px;
+  font-style: italic;
+}

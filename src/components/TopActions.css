@@ -1,0 +1,21 @@
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-pill);
+}
+
+.top-actions button {
+  display: flex;
+  width: 20px;
+  height: 20px;
+}
+
+.top-actions__locate {
+  color: var(--color-primary);
+}
+
+.top-actions__notifications {
+  color: var(--color-ink);
+}

@@ -1,0 +1,64 @@
+.gem-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: 100%;
+  padding: var(--space-12);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: 0 6px 18px rgba(38, 38, 43, 0.05);
+}
+
+.gem-row--new {
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 6px 18px rgba(38, 38, 43, 0.12);
+}
+
+.gem-row__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.gem-row__photo {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.gem-row__text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.gem-row__name {
+  color: var(--color-ink);
+}
+
+.gem-row__meta {
+  color: var(--color-ink-muted);
+}
+
+.gem-row__from {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-ink-muted);
+}
+
+.gem-row__avatar {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.gem-row__quote {
+  color: var(--color-ink-muted);
+}

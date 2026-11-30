@@ -1,0 +1,11 @@
+.vibe-chip {
+  display: inline-flex;
+  padding: 6px var(--space-12);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}

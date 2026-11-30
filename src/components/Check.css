@@ -1,0 +1,18 @@
+.check {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+}
+
+.check--on {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.check--off {
+  border: 2px solid var(--color-line);
+}
